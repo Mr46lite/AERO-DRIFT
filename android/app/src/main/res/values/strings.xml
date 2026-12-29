@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AERO//DRIFT</string>
+    <string name="title_activity_main">AERO//DRIFT</string>
+    <string name="package_name">com.mr46lite.aerodrift</string>
+    <string name="custom_url_scheme">com.mr46lite.aerodrift</string>
+</resources>
