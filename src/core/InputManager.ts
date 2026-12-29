@@ -132,7 +132,7 @@ export class InputManager {
     overUi: false,
   };
 
-  // Virtual touch controls updated from TouchControls.tsx (kept for backward compatibility)
+  // Legacy virtual touch fields (kept for backward compatibility)
   touchPitch = 0;
   touchRoll = 0;
   touchBoost = false;

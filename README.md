@@ -97,7 +97,7 @@ src/
   render/            RenderPipeline, PlanarReflectionPass, OcclusionCuller, JetVfxRig, ParticleSystem, SkyIBLManager
   shaders/           GLSL shaders (terrain, sky, water, interior map, SSS, bloom, SSAO, god rays, composite, FXAA, VFX)
   styles/            Responsive desktop & safe-area mobile HUD styling
-  ui/                React HUD overlay, MobileTapControls, TouchFollowLayer, MobileSettingsDrawer, CursorReticle, TargetBrackets, SwarmButton, GraphicsPanel (TouchControls legacy/unmounted)
+  ui/                React HUD overlay, MobileTapControls, TouchFollowLayer, MobileSettingsDrawer, CursorReticle, TargetBrackets, SwarmButton, GraphicsPanel
   world/             Hydraulic erosion worker, GeometryClipmaps, InstancedWorld, WFC structures
 tests/               14 Vitest suites covering physics, cursor guards, Mobile Tap-Play steering, Swarm lock, shaders, culling, audio, and UI
 ```
