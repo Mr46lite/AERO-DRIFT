@@ -5,6 +5,9 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -56,3 +59,22 @@ jobs:
           path: AERO-DRIFT-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish rolling Android release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          SHORT_SHA="${GITHUB_SHA::7}"
+          NOTES="Latest debug APK built from \`${SHORT_SHA}\` (Android 6.0+ / API 23+, Capacitor 7). Build log: ${RUN_URL}"
+          if gh release view android-latest --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload android-latest AERO-DRIFT-debug.apk --repo "${GITHUB_REPOSITORY}" --clobber
+            gh release edit android-latest --repo "${GITHUB_REPOSITORY}" --title "AERO//DRIFT Android APK (Latest)" --notes "${NOTES}" --latest
+          else
+            gh release create android-latest AERO-DRIFT-debug.apk \
+              --repo "${GITHUB_REPOSITORY}" \
+              --target "${GITHUB_SHA}" \
+              --title "AERO//DRIFT Android APK (Latest)" \
+              --notes "${NOTES}" \
+              --latest
+          fi
