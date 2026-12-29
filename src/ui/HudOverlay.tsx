@@ -220,7 +220,7 @@ export function HudOverlay({
           </div>
         </div>
 
-        {/* Mode B: 4-Button Landscape Tap-Play (legacy TouchControls completely unmounted) */}
+        {/* Mode B: 4-Button Landscape Tap-Play */}
         {mobilePrefs.controlMode === 'tap-buttons' && mobileSteering && (
           <MobileTapControls
             steering={mobileSteering}
