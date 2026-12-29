@@ -2,6 +2,10 @@
 
 A high-performance, 100% offline-capable **3D web-based explorative jet racing game** built with **React**, **TypeScript**, **Vite**, and **Three.js (WebGL2)** — also packaged as a standalone **Android APK** via **Capacitor 7**. Every terrain heightfield, PBR texture, sky/IBL environment, modular outpost structure, VFX shader, and procedural Web Audio layer is generated at runtime with zero external asset URLs.
 
+[![Download Android APK](https://img.shields.io/badge/Download_Android_APK-AERO--DRIFT--debug.apk-00e5ff?style=for-the-badge&logo=android&logoColor=060b12)](https://github.com/Mr46lite/Quatflight/releases/latest/download/AERO-DRIFT-debug.apk)
+
+*Direct `.apk` download (Android 6.0+ / API 23+, sideloadable debug build — no sign-in or `.zip` extraction required). Also available on the [Releases page](https://github.com/Mr46lite/Quatflight/releases/latest).*
+
 ## Features
 
 ### Flight Physics & Gameplay
@@ -72,8 +76,10 @@ npm run dev
 
 ## Android APK Build
 
-- **GitHub Actions (no Android Studio required):** `.github/workflows/build-apk.yml` runs on pushes to `main` / `master` and manual `workflow_dispatch` using Node 22, JDK 21, and Android SDK 35 (`npm ci --ignore-scripts`, `npm test`, `npm run build`, `npx cap sync android`, `./gradlew assembleDebug --no-daemon`).
-  - Open **Actions → Build Android Debug APK → latest run → Artifacts**, download **`AERO-DRIFT-debug.apk`** (30-day retention), unzip it, and install the `.apk` on Android 6.0+ (API 23+).
+- **Direct Download (Recommended):** Grab the latest build immediately from the rolling GitHub Release:
+  - **[Download `AERO-DRIFT-debug.apk`](https://github.com/Mr46lite/Quatflight/releases/latest/download/AERO-DRIFT-debug.apk)** (Android 6.0+ / API 23+, automatically updated on every push to `main` / `master`)
+  - Or browse [Releases](https://github.com/Mr46lite/Quatflight/releases) / [Actions artifacts](https://github.com/Mr46lite/Quatflight/actions/workflows/build-apk.yml) (`.zip` archive, 30-day retention).
+- **Automated CI Build:** `.github/workflows/build-apk.yml` runs on pushes to `main` / `master` and manual `workflow_dispatch` using Node 22, JDK 21, and Android SDK 35 (`npm ci --ignore-scripts`, `npm test`, `npm run build`, `npx cap sync android`, `./gradlew assembleDebug --no-daemon`), then uploads the artifact and updates the `android-latest` release.
 - **Local Gradle build (requires JDK 21 + Android SDK 35):**
   ```bash
   npm run cap:sync
